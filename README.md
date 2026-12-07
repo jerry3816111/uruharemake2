@@ -1,5 +1,12 @@
 # UruhaBrain
 
+## UruhaBrain 介紹影片
+
+[![UruhaBrain 介紹影片，點擊前往 YouTube 播放](https://i.ytimg.com/vi/A373QmH9jaI/hqdefault.jpg)](https://www.youtube.com/watch?v=A373QmH9jaI)
+
+[▶ 在 YouTube 觀看介紹影片](https://www.youtube.com/watch?v=A373QmH9jaI)
+
+
 **English summary.** UruhaBrain is a personal, locally runnable, traceable cognitive dialogue system and research platform, written in Python. It splits a conversational turn into a rule/LLM-based "left brain" (meaning, boundaries, reply planning), a three-layer memory system (knowledge / episodes / wisdom, stored in ChromaDB), and a "right brain" (a Qwen-based model that renders the plan as natural Japanese in the style of the reference character 一ノ瀬うるは). The repository also contains the experiment code, pre-registrations, datasets and written reports produced while evaluating it. It is a research prototype, not a finished product. Large model weights, the Style-Bert-VITS2 TTS install and the memory database are not included.
 
 作者：張恩瑞（Jerry Chang）
