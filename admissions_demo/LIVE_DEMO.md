@@ -26,3 +26,13 @@
 原始短片 **82.278 s、1600×900**；剪輯版 **62.542 s、1920×1080、H.264**，保留當時時鐘及五輪輸入、等待和輸出，刪除部分等待並加中文譯文。全檔解碼過；片段抽查回饋連結、來源 ID、更新和字幕。原始 SHA-256 `2302049199ab1a4db3d76c39f6c8b2b65e80818e47c35a92a44c7e0b07261deb`；剪輯版 `d60e83ee336b0f4517e6105ba2bdbec0ad1c09c603a07f7425a5d8f77b5c2bda`。原始 VRM、產生器檔案、影片和隔離日志皆未加入 Git。測試：`.venv/product_checks/bin/python -m unittest admissions_demo.test_live_projection admissions_demo.test_demo` **5/5**；`node --check admissions_demo/live.js`。
 
 回饋句由開發者在事前編寫，驗證的是可觀察支持能接回原預測，**不是預知「對方下一句一定要求傾聽」、預測準確率或自然人未來行為**。下一個產品重點可用同一台在使用者不提供選項時收斂兩三種有區別的短預測，對新案例驗證，包含答錯／無法判定，並檢查是否真的改善回覆。
+
+## 解說＋實錄合成版
+
+繁中 99.02 秒、日文 100.41 秒，均為 1080p／H.264＋AAC。開頭約 34 秒交代「同一句話如何選擇回應」和「記憶只是線索、下一句才驗證預測」，接相同的五輪連續原始畫面。繁中版逐句翻譯五句實際日文，日文版使用日文旁白、標題與視覺註解；錄影部分保留原介面，沒有替換原先的對話與回覆。兩版均附 SRT，也將字幕與譯文畫入影片。
+
+- 記憶圖不是新的 runtime event。英文問句的回溯證據來自第 5 輪 `typed_current_preference_recall_p4` 的 active ID 與最終回覆吻合；第 4 輪的 `multilingual_current_preference_p4`／`preference_scope_canonicalization_p4` 提供同一 `drink` 範圍及新→舊 ID 的連結。依此重繪放大圖，不把黑板節點陣列順序當作兩輪內的執行時序。
+- 預測圖標出第 1 輪當時封存、第 2 輪 exact ID 連回及明確支持；沒有把它寫成預測到了使用者的精確措辭或穩定心理狀態。
+- 旁白由 macOS `Meijia` 與 `Kyoko` 本機合成（非案例人物本人聲音）。既有 Style-Bert-VITS2 模型的來源再利用權利未確認，這兩個可能提交給教授的版本沒有載入、使用或散布該音色／模型。角色為同一次實錄使用的 VRM 外觀，不附模型檔。
+
+使用 `.venv/product_checks/bin/python -m admissions_demo.render_combined_demo --raw <原始連續錄影> --trace <隔離JSONL> --avatar <可選的本機角色PNG> --output-dir <新目錄>` 重製。工具先核對原片及五筆 runtime 資料 SHA、封存與驗證 ID、偏好更新及回溯節點，再輸出；不接觸正式 DB、不重新送句。兩版均完整解碼通過，抽查開頭、預測、記憶更正、回溯及字幕畫面。兩個成片僅本機交付，不入 Git。
