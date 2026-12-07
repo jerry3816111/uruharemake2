@@ -2,6 +2,11 @@
 // These are the live pixels being recorded, not a reconstruction after the run.
 const byId = id => document.getElementById(id);
 const canvas = byId('live-canvas'), ctx = canvas.getContext('2d');
+const recordingHD = window.uruhaRecordingHD === true;
+if (recordingHD) {
+  canvas.width = 1920; canvas.height = 1080;
+  ctx.setTransform(canvas.width / 1600, 0, 0, canvas.height / 900, 0, 0);
+}
 const input = byId('live-input'), status = byId('live-status');
 const avatar = byId('avatar-canvas'), start = byId('live-record'), stop = byId('live-stop');
 const download = byId('live-download'), send = byId('live-send');
@@ -122,7 +127,7 @@ if(!captureType){start.disabled=true;status.textContent='本瀏覽器不支援�
 start.addEventListener('click',()=>{
   if(!captureType||recordingStarted)return;
   pieces=[]; const frames=canvas.captureStream(24);
-  recorder=new MediaRecorder(frames,{mimeType:captureType,videoBitsPerSecond:3000000});
+  recorder=new MediaRecorder(frames,{mimeType:captureType,videoBitsPerSecond:recordingHD?6000000:3000000});
   recorder.ondataavailable=ev=>{if(ev.data.size)pieces.push(ev.data);};
   recorder.onstop=async()=>{
     for(const track of frames.getTracks())track.stop();

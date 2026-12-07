@@ -59,8 +59,9 @@ class Engine:
 
 
 class Studio(BaseHTTPRequestHandler):
-    def __init__(self, *args, engine, token, **kwargs):
+    def __init__(self, *args, engine, token, recording_hd=False, **kwargs):
         self.engine, self.token = engine, token
+        self.recording_hd = recording_hd
         super().__init__(*args, **kwargs)
 
     @property
@@ -88,7 +89,8 @@ class Studio(BaseHTTPRequestHandler):
             name, kind = ASSETS[path]
             return self.send((ROOT / 'admissions_demo' / name).read_bytes(), kind)
         if path == '/config.js':
-            return self.send(f'window.uruhaLiveToken="{self.token}";'.encode(), 'text/javascript')
+            config = f'window.uruhaLiveToken="{self.token}";window.uruhaRecordingHD={json.dumps(self.recording_hd)};'
+            return self.send(config.encode(), 'text/javascript')
         if path == '/avatar.js':
             return self.send((self.engine.recording_root / 'avatar.js').read_bytes(), 'text/javascript')
         return self.json({'error': 'not_found'}, 404)
@@ -123,7 +125,7 @@ class Studio(BaseHTTPRequestHandler):
             return self.json({'error': 'runtime_not_completed'}, 409)
 
 
-def launch(port):
+def launch(port, recording_hd=False):
     import p4_first_step_route_safe_isolated_product_launcher as isolated
     import p4_b_safe_isolated_product_launcher_v2 as sandbox
     summary, env, layout, _, profile = isolated.preflight_first_step(
@@ -134,8 +136,10 @@ def launch(port):
                     '--bundle', '--format=iife', '--target=safari16', '--minify',
                     '--legal-comments=external', f'--outfile={run / "avatar.js"}'], check=True, cwd=ROOT)
     print(f'AUDIT_ROOT={run}', flush=True)
-    child = sandbox.sandbox_command(profile, [summary['python'], '-m', 'admissions_demo.live_server',
-                                            '--port', str(port), '--child-root', str(run)])
+    argv = [summary['python'], '-m', 'admissions_demo.live_server', '--port', str(port), '--child-root', str(run)]
+    if recording_hd:
+        argv.append('--recording-hd')
+    child = sandbox.sandbox_command(profile, argv)
     process = subprocess.Popen(child, cwd=ROOT, env=env)
     try:
         return process.wait()
@@ -149,9 +153,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--port', type=int, default=7914)
     p.add_argument('--child-root', type=Path)
+    p.add_argument('--recording-hd', action='store_true', help='Render the capture canvas at native 1920×1080.')
     args = p.parse_args()
     if not args.child_root:
-        return launch(args.port)
+        return launch(args.port, args.recording_hd)
     run = args.child_root.resolve(strict=True)
     if (stat.S_IMODE(run.stat().st_mode) != 0o700 or os.getenv('URUHA_PRODUCT_WRITE_SANDBOX') != '1'
             or os.getenv('URUHA_WEB_LOG_JSONL_PATH') != str(run / 'web_logs/conversation.jsonl')
@@ -160,7 +165,8 @@ def main():
     import uruha_web_ui_product_p4_first_step_route as product
     engine = Engine(product._base, run)
     product.RUNTIME.start_brain_prewarm()
-    with ThreadingHTTPServer(('127.0.0.1', args.port), partial(Studio, engine=engine, token=secrets.token_hex(24))) as server:
+    handler = partial(Studio, engine=engine, token=secrets.token_hex(24), recording_hd=args.recording_hd)
+    with ThreadingHTTPServer(('127.0.0.1', args.port), handler) as server:
         print(f'LIVE_STUDIO_READY=http://127.0.0.1:{server.server_port}/', flush=True)
         server.serve_forever()
 
