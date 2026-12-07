@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UruhaBrain｜即時對話與記憶</title>
+<link rel="stylesheet" href="/live.css">
+<script defer src="/config.js"></script>
+<script defer src="/avatar.js"></script>
+<script defer src="/live.js"></script>
+<main>
+  <header><div><b>UruhaBrain</b><span>本機即時展示</span></div><div class="controls"><button id="live-record">開始錄影</button><button id="live-stop" disabled>停止錄影</button><a id="live-download" hidden download>另存原始錄影</a></div></header>
+  <section class="viewer" aria-label="即時輸入、回覆、記憶與下一輪預測圖">
+    <canvas id="live-canvas" width="1600" height="900"></canvas>
+    <canvas id="avatar-canvas" width="240" height="320" aria-hidden="true"></canvas>
+  </section>
+  <form id="live-form"><label class="sr" for="live-input">輸入下一句話</label><input id="live-input" maxlength="220" autocomplete="off" placeholder="輸入一句話，讓 UruhaBrain 現場回覆…" required><button id="live-send" type="submit">送出</button></form>
+  <footer><p id="live-status" role="status" aria-live="polite">隔離測試環境；輸入會送到本機 runtime。</p><label class="upload">本機 VRM<input id="avatar-file" type="file" accept=".vrm"></label><span id="avatar-status">角色尚未載入</span></footer>
+</main>
+</html>
