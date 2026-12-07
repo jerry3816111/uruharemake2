@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>UruhaBrain｜讓 AI 的理解可以被檢查</title>
+  <link rel="stylesheet" href="story.css">
+  <script defer src="story.js"></script>
+  <script defer src="capture-config.js"></script>
+  <script defer src="avatar.bundle.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="?chapter=intro" aria-label="UruhaBrain 展示首頁">
+        <svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><rect x="0.5" y="0.5" width="39" height="39" rx="11" fill="#272044"/><path d="M12 13v9a8 8 0 0 0 16 0v-9M20 13v9" fill="none" stroke="#ddcbfd" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="13" r="2.4" fill="#f4b995"/></svg>
+        <span>UruhaBrain<small>個人化對話系統</small></span>
+      </a>
+      <div class="mast-note"><span class="dot"></span>碩士班推甄 · 專題展示</div>
+    </header>
+
+    <main class="paper">
+      <div class="story">
+        <section class="chapter" id="intro" aria-labelledby="intro-title">
+          <p class="eyebrow"><span>01</span> 研究問題</p>
+          <h1 id="intro-title" class="hero-title">同一句話，<br>你想聽到哪種回應？</h1>
+          <blockquote class="hook">「今晚腦子又停不下來了。」</blockquote>
+          <div class="split-path" role="group" aria-label="可能想要的方法或傾聽">
+            <div class="path"><span class="node-icon">01</span><div><strong>給我一個方法</strong><small>我想先做點什麼。</small></div></div>
+            <div class="path"><span class="node-icon">02</span><div><strong>先聽我說</strong><small>我現在不想被指導。</small></div></div>
+          </div>
+          <p class="takeaway"><em>我做了什麼？</em> 讓 AI 用可查的對話經驗選擇回應，並在猜錯後接受更正。</p>
+        </section>
+
+        <section class="chapter" id="context" aria-labelledby="context-title" hidden>
+          <p class="eyebrow"><span>02</span> 已錄實測 <b>Safari · 對話回放</b></p>
+          <h1 id="context-title">先從已確認的記憶找線索</h1>
+          <p class="lead">這一次，系統根據過去的約定，先選擇給一個方法。</p>
+          <div class="flow" role="group" aria-label="記憶、當下輸入與回應選擇">
+            <article class="flow-node"><span>01 · 過去</span><strong>使用者曾要求給方法</strong><p>「下次我說思緒轉個不停，給我方法。」<br>使用者確認：「沒錯。」</p></article>
+            <article class="flow-node"><span>02 · 當下</span><strong>相似情境再次出現</strong><p>「今晚腦子又停不下來了。」</p></article>
+            <article class="flow-node chosen"><span>03 · 暫時選擇</span><strong>給一個可做的步驟</strong><p>採用了確認過的約定。</p></article>
+          </div>
+          <p class="takeaway"><em>選擇有依據</em> 過去的約定不是永久規則，當下仍有可能判斷錯。</p>
+        </section>
+
+        <section class="chapter" id="answer" aria-labelledby="answer-title" hidden>
+          <p class="eyebrow"><span>03</span> 已錄實測 <b>Safari · 對話回放</b></p>
+          <h1 id="answer-title">把判斷變成一句自然回覆</h1>
+          <div class="quote user"><span>使用者 · 當下輸入</span><p>「今晚腦子又停不下來了。」</p></div>
+          <div class="quote reply"><span>UruhaBrain · 實際日文</span><p lang="ja">最初の一個だけ決めよ。いま頭に浮かんでることをメモして、五分だけそこから離れればいい。</p><small>先決定一件就好。把現在想到的事記下來，先離開它五分鐘。</small></div>
+          <p class="takeaway"><em>前台只顯示對話</em> 平常不用看分析；研究時可以回查它為什麼先給方法。</p>
+        </section>
+
+        <section class="chapter" id="correction" aria-labelledby="correction-title" hidden>
+          <p class="eyebrow"><span>04</span> 已錄實測 <b>Safari · 同一段對話</b></p>
+          <h1 id="correction-title">猜錯了，下一句可以改</h1>
+          <div class="quote user"><span>使用者 · 實際更正</span><p>「不是，我現在不要方法，只要聽我說。」</p></div>
+          <div class="revision" role="group" aria-label="由給方法切換為傾聽">
+            <div class="previous"><span>上一個選擇</span><strong>給方法</strong></div><span class="arrow" aria-hidden="true">→</span>
+            <div class="current"><span>使用者說明後</span><strong>先聽對方說</strong></div>
+          </div>
+          <div class="quote reply"><span>UruhaBrain · 實際日文</span><p lang="ja">あー、そこ読み違えた。方法は出さないから、そのまま話して。</p><small>啊，是我理解錯了。不給方法，你繼續說。</small></div>
+          <p class="takeaway"><em>修正可追查</em> 保留原來的理由，另記這次更正；不把猜測當事實。<a href="evidence/m34.jpg" target="_blank" rel="noopener">看原始節點截圖</a></p>
+        </section>
+
+        <section class="chapter" id="results" aria-labelledby="results-title" hidden>
+          <p class="eyebrow"><span>05</span> 受控實驗 <b>公開題庫 · 不是聊天盲評</b></p>
+          <h1 id="results-title">拆開判斷，能答對更多嗎？</h1>
+          <p class="lead">讓同一個模型做同一批 300 題，比較它能否判斷「這裡」「那個」指的是什麼。</p>
+          <div class="chart" role="group" aria-label="兩種方法的答題準確率">
+            <div class="bar-row"><div class="bar-top"><strong>一般分析</strong><span>158 / 300</span></div><div class="track"><div class="bar baseline" style="--score:52.7%">52.7%</div></div></div>
+            <div class="bar-row"><div class="bar-top"><strong>拆開線索與可能解讀</strong><span>206 / 300</span></div><div class="track"><div class="bar system" style="--score:68.7%">68.7%</div></div></div>
+            <div class="ticks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+          <div class="result-row">
+            <div class="delta"><strong>+16</strong><span>百分點</span></div>
+            <p>同一個模型：Qwen 3.5 9B · 公開題庫 PUB T13<br><small>95% 信賴區間 +7～+25 百分點 · 文字用量 +9.0%／總耗時 +4.8%</small></p>
+          </div>
+          <p class="takeaway"><em>一類題目的正面證據</em> 只證明這種分析方式在這批題目有用。<a href="evidence/m15.jpg" target="_blank" rel="noopener">看實驗截圖</a></p>
+        </section>
+
+        <section class="chapter" id="limits" aria-labelledby="limits-title" hidden>
+          <p class="eyebrow"><span>06</span> 目前結論 <b>工程能力 ≠ 真人預測</b></p>
+          <h1 id="limits-title">有可驗證的結果，也有界線</h1>
+          <div class="bounds">
+            <article class="bound"><span>已做到</span><strong>能查記憶、能接受更正</strong><p>一組 12 輪 Safari 實測中，重啟後仍能查回與更新目前偏好。</p></article>
+            <article class="bound"><span>未證明更好</span><strong>完整對話對照：4 / 5 打平</strong><p>50 輪腳本只在 5 個檢查點生成。對手看完整歷史時，系統沒有勝出。</p></article>
+            <article class="bound"><span>下一個研究問題</span><strong>用新情境驗證能否預測真人</strong><p>先封存預測，再看之後實際發生什麼；目前尚未證明預測準確或真人更有被理解感。</p></article>
+          </div>
+          <p class="takeaway"><em>重點</em> 把「好像懂我」變成能測、能比，也能被推翻的問題。<a href="evidence/memory.jpg" target="_blank" rel="noopener">看 50 輪比較</a></p>
+        </section>
+      </div>
+
+      <aside class="portrait" aria-labelledby="avatar-title">
+        <div class="portrait-top"><span><i></i> LOCAL MODEL</span><span>VRM / 3D</span></div>
+        <div class="portrait-stage">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <span class="portrait-letter" aria-hidden="true">U</span>
+          <canvas id="avatar-canvas" aria-label="本機 VRM 角色展示"></canvas>
+        </div>
+        <div class="portrait-info">
+          <p class="portrait-kicker">角色展示</p>
+          <h2 id="avatar-title">一ノ瀬うるは</h2>
+          <p>公開人格案例 · 不代表本人</p>
+          <div class="file-row">
+            <label for="avatar-file">載入本機 VRM</label><input type="file" id="avatar-file" accept=".vrm">
+            <p id="avatar-status" role="status">尚未載入 3D 模型</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <nav class="navigation" aria-label="展示章節">
+      <div class="chapters">
+        <button data-chapter="intro" aria-current="step"><span>01</span>問題</button>
+        <button data-chapter="context"><span>02</span>記憶</button>
+        <button data-chapter="answer"><span>03</span>回覆</button>
+        <button data-chapter="correction"><span>04</span>更正</button>
+        <button data-chapter="results"><span>05</span>實驗</button>
+        <button data-chapter="limits"><span>06</span>結論</button>
+      </div>
+      <div class="controls">
+        <button class="play" id="play" type="button" aria-pressed="false">自動播放</button>
+        <button class="next" id="next" type="button" aria-label="下一章">下一章</button>
+      </div>
+    </nav>
+    <footer class="foot">
+      <span>對話與數據均來自既有實驗紀錄；本頁不即時生成。</span>
+      <span class="sources"><a href="evidence/m34.md" target="_blank" rel="noopener">對話驗收</a> <a href="evidence/m15.md" target="_blank" rel="noopener">300 題報告</a> <a href="evidence/memory.md" target="_blank" rel="noopener">長對話報告</a></span>
+    </footer>
+  </div>
+</body>
+</html>
